@@ -1,0 +1,47 @@
+<div class="product-list-container">
+  <h2>Products</h2>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <div class="product-grid">
+    <div *ngFor="let product of products" class="product-card">
+      <!-- صورة المنتج أو الصورة الافتراضية -->
+      <img
+        [src]="product.imageUrl ? 'http://localhost:5000' + product.imageUrl : 'https://via.placeholder.com/200x150?text=No+Image'"
+        alt="{{ product.name }}"
+        class="product-image"
+      />
+
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+
+        <div class="product-options">
+          <div class="form-group">
+            <label>Color</label>
+            <select [(ngModel)]="selectedOptions[product._id].color">
+              <option *ngFor="let color of product.colors" [value]="color">{{ color }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Size</label>
+            <select [(ngModel)]="selectedOptions[product._id].size">
+              <option *ngFor="let size of product.sizes" [value]="size">{{ size }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="price">${{ product.price }}</div>
+
+        <button class="add-to-cart-btn" (click)="addToCart(product)">
+          Add to Cart
+        </button>
+
+        <button *ngIf="authService.isAdmin()"
+                (click)="router.navigate(['/admin/products'])"
+                class="manage-products-btn">
+          Manage Products
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

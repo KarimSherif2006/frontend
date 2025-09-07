@@ -1,0 +1,112 @@
+<div class="admin-container">
+  <h2>Admin Product Management</h2>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Add New Product Form -->
+  <div class="form-section">
+    <h3>Add New Product</h3>
+    <form (ngSubmit)="addProduct()" #addForm="ngForm">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" [(ngModel)]="newProduct.name" required>
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" [(ngModel)]="newProduct.description" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="price">Price</label>
+        <input type="number" id="price" name="price" [(ngModel)]="newProduct.price" required>
+      </div>
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" [(ngModel)]="newProduct.category" required>
+      </div>
+      <div class="form-group">
+        <label for="stock">Stock</label>
+        <input type="number" id="stock" name="stock" [(ngModel)]="newProduct.stock" required>
+      </div>
+      <div class="form-group">
+        <label for="image">Product Image</label>
+        <input type="file" id="image" (change)="onFileSelected($event)">
+      </div>
+      <div class="form-group">
+        <label>Sizes</label>
+        <input type="text" #sizeInput placeholder="Add size">
+        <button type="button" (click)="addSize(sizeInput.value); sizeInput.value=''">Add Size</button>
+        <div class="tags">
+          <span *ngFor="let size of newProduct.sizes" class="tag">
+            {{ size }}
+            <button type="button" (click)="removeSize(size)">x</button>
+          </span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Colors</label>
+        <input type="text" #colorInput placeholder="Add color">
+        <button type="button" (click)="addColor(colorInput.value); colorInput.value=''">Add Color</button>
+        <div class="tags">
+          <span *ngFor="let color of newProduct.colors" class="tag">
+            {{ color }}
+            <button type="button" (click)="removeColor(color)">x</button>
+          </span>
+        </div>
+      </div>
+      <button type="submit" [disabled]="!addForm.form.valid">Add Product</button>
+    </form>
+  </div>
+
+  <!-- Product List -->
+  <div class="product-list">
+    <h3>Existing Products</h3>
+    <div *ngFor="let product of products" class="product-item">
+      <div *ngIf="editingProduct?._id !== product._id">
+        <h4>{{ product.name }}</h4>
+        <p>{{ product.description }}</p>
+        <p>Price: ${{ product.price }}</p>
+        <p>Category: {{ product.category }}</p>
+        <p>Stock: {{ product.stock }}</p>
+        <img *ngIf="product.imageUrl" [src]="'http://localhost:5000/' + product.imageUrl" alt="{{product.name}}" width="100">
+        <button (click)="editProduct(product)">Edit</button>
+        <button (click)="deleteProduct(product._id)">Delete</button>
+      </div>
+      <div *ngIf="editingProduct?._id === product._id">
+        <form (ngSubmit)="updateProduct()" #editForm="ngForm">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="editName" [(ngModel)]="editingProduct.name" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea name="editDescription" [(ngModel)]="editingProduct.description" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Price</label>
+            <input type="number" name="editPrice" [(ngModel)]="editingProduct.price" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" name="editCategory" [(ngModel)]="editingProduct.category" required>
+          </div>
+          <div class="form-group">
+            <label>Stock</label>
+            <input type="number" name="editStock" [(ngModel)]="editingProduct.stock" required>
+          </div>
+          <div class="form-group">
+            <label>Change Image</label>
+            <input type="file" (change)="onEditFileSelected($event)">
+          </div>
+          <button type="submit" [disabled]="!editForm.form.valid">Update</button>
+          <button type="button" (click)="cancelEdit()">Cancel</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

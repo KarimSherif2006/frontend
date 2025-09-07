@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <a routerLink="/contact-us">Contact Us</a>
+  </div>
+
+  <div class="nav-right">
+    <a *ngIf="!isLoggedIn" routerLink="/login">Login</a>
+    <a *ngIf="!isLoggedIn" routerLink="/signup">Signup</a>
+
+    <a *ngIf="isLoggedIn" routerLink="/products">Products</a>
+    <a *ngIf="isLoggedIn" routerLink="/cart">Cart</a>
+
+    <a *ngIf="isAdmin" routerLink="/admin/products">Admin Panel</a>
+
+    <button *ngIf="isLoggedIn" (click)="logout()">Logout</button>
+  </div>
+</nav>

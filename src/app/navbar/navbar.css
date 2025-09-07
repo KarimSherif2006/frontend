@@ -1,0 +1,80 @@
+/* ===== Navbar Container ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-radius: 0 0 12px 12px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ===== Nav Links ===== */
+.nav-left a,
+.nav-right a,
+.nav-right button {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* ===== Hover Effects ===== */
+.nav-left a:hover,
+.nav-right a:hover,
+.nav-right button:hover {
+  background-color: #e74c3c;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+
+/* ===== Buttons ===== */
+.nav-right button {
+  background-color: #000;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== Layout ===== */
+.nav-left a:first-child {
+  margin-left: 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-right {
+    margin-top: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* ===== Animations ===== */
+.nav-left a,
+.nav-right a,
+.nav-right button {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
